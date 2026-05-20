@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dwork.com — YouTube Shorts Mastery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #05070f;
+      --navy:     #080d1c;
+      --navy2:    #0c1327;
+      --navy3:    #111b38;
+      --blue:     #1a2fff;
+      --blue-mid: #2540d8;
+      --blue-glow:#1a2fff44;
+      --white:    #eef0f7;
+      --off:      #8a93b4;
+      --muted:    #3d4a72;
+      --gold:     #f5c400;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(5,7,15,0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #111b38;
+      animation: slideDown 0.5s ease both;
+    }
+    @keyframes slideDown { from{transform:translateY(-100%);opacity:0} to{transform:translateY(0);opacity:1} }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem; letter-spacing: 0.04em;
+      color: var(--white);
+    }
+    .logo span { color: var(--blue); }
+
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      color: var(--off); font-size: 0.78rem; font-weight: 500;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--blue); color: var(--white);
+      padding: 0.6rem 1.5rem;
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--blue-mid); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; padding: 8rem 3rem 5rem;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(26,47,255,0.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(26,47,255,0.07) 0%, transparent 70%);
+      bottom: 0; left: 20%;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid var(--muted);
+      padding: 0.35rem 0.9rem;
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--off); margin-bottom: 2rem;
+      width: fit-content;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink:0; }
+
+    @keyframes fadeUp {
+      from{transform:translateY(28px);opacity:0}
+      to{transform:translateY(0);opacity:1}
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 11vw, 10rem);
+      line-height: 0.88; letter-spacing: 0.01em;
+      max-width: 900px; margin-bottom: 2rem;
+      animation: fadeUp 0.7s 0.2s ease both;
+      position: relative; z-index: 1;
+    }
+
+    .hero h1 em { font-style: normal; color: var(--blue); }
+    .hero h1 .u { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: 6px; }
+
+    .hero-sub {
+      font-size: 1.05rem; font-weight: 400; color: var(--off);
+      max-width: 540px; line-height: 1.75; margin-bottom: 3rem;
+      animation: fadeUp 0.7s 0.35s ease both;
+      position: relative; z-index: 1;
+    }
+    .hero-sub strong { color: var(--white); font-weight: 600; }
+
+    .hero-btns {
+      display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.5s ease both;
+      position: relative; z-index: 1;
+    }
+
+    .btn-primary {
+      background: var(--blue); color: var(--white);
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 1rem 2.5rem; border-radius: 3px;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--blue-mid); transform: translateY(-2px); }
+
+    .btn-ghost {
+      color: var(--off); font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; letter-spacing: 0.04em;
+      border-bottom: 1px solid var(--muted);
+      padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid #111b38;
+      border-bottom: 1px solid #111b38;
+      background: var(--navy);
+      animation: fadeUp 0.7s 0.6s ease both;
+    }
+    .stat-cell {
+      padding: 2rem 2.5rem;
+      border-right: 1px solid #111b38;
+      transition: background 0.2s;
+    }
+    .stat-cell:last-child { border-right: none; }
+    .stat-cell:hover { background: var(--navy2); }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem; line-height: 1;
+      color: var(--white); margin-bottom: 0.2rem;
+    }
+    .stat-num span { color: var(--blue); }
+    .stat-label {
+      font-size: 0.7rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--off);
+    }
+
+    /* ── TICKER ── */
+    .ticker-wrap { overflow: hidden; padding: 0.8rem 0; background: var(--blue); }
+    .ticker { display: flex; gap: 3rem; animation: ticker 20s linear infinite; white-space: nowrap; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .ticker-item {
+      font-size: 0.65rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7); flex-shrink: 0;
+    }
+    .ticker-item::before { content: '◆  '; opacity: 0.4; }
+
+    /* ── SECTION BASE ── */
+    .section { padding: 7rem 3rem; border-bottom: 1px solid #0c1327; }
+    .eyebrow {
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--blue); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      line-height: 0.9; margin-bottom: 1rem;
+    }
+    .section-sub { font-size: 0.9rem; color: var(--off); line-height: 1.75; max-width: 520px; }
+
+    /* ── PAIN / GAIN ── */
+    .pain-gain {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      align-items: start;
+    }
+
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .check-list li {
+      display: flex; align-items: flex-start; gap: 0.85rem;
+      font-size: 0.88rem; color: var(--off); line-height: 1.65;
+    }
+    .check-list li .icon { flex-shrink: 0; margin-top: 2px; font-size: 0.9rem; }
+    .check-list li strong { color: var(--white); font-weight: 600; }
+
+    .gain-box {
+      background: var(--navy2);
+      border: 1px solid var(--navy3);
+      padding: 2.5rem;
+      border-radius: 6px;
+    }
+    .gain-box-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; color: var(--gold); margin-bottom: 1.5rem;
+    }
+
+    /* ── CURRICULUM ── */
+    .curriculum-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1px; background: #0c1327;
+      border: 1px solid #0c1327; margin-top: 3.5rem;
+    }
+    .mod {
+      background: var(--bg); padding: 2rem 1.75rem;
+      transition: background 0.2s;
+    }
+    .mod:hover { background: var(--navy); }
+    .mod-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; line-height: 1; color: #0c1327; margin-bottom: 0.5rem; }
+    .mod-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--white); margin-bottom: 0.5rem; }
+    .mod-desc { font-size: 0.75rem; line-height: 1.75; color: var(--off); }
+    .mod-badge {
+      display: inline-block; margin-top: 0.8rem;
+      font-size: 0.58rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.25rem 0.65rem; border-radius: 2px;
+      background: #0c1327; color: var(--muted);
+    }
+    .mod-badge.fire { background: rgba(26,47,255,0.12); color: var(--blue); }
+
+    /* ── FOR WHO ── */
+    .for-who { background: var(--navy); }
+    .who-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+    .who-card {
+      background: var(--bg); border: 1px solid #111b38;
+      padding: 1.75rem; border-radius: 6px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .who-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+    .who-icon { font-size: 1.6rem; margin-bottom: 0.75rem; }
+    .who-title { font-size: 0.82rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--white); margin-bottom: 0.5rem; }
+    .who-desc { font-size: 0.75rem; line-height: 1.7; color: var(--off); }
+
+    /* ── STUDENTS ── */
+    .students-intro { margin-bottom: 3.5rem; max-width: 640px; }
+    .students-intro p { font-size: 0.95rem; color: var(--off); line-height: 1.8; margin-top: 1rem; }
+    .students-intro strong { color: var(--white); }
+
+    .students-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .student-card {
+      background: var(--navy);
+      border: 1px solid #111b38;
+      padding: 2rem; border-radius: 6px;
+      transition: border-color 0.2s;
+    }
+    .student-card:hover { border-color: var(--blue); }
+    .student-stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .student-quote {
+      font-size: 0.85rem; line-height: 1.8; color: var(--off);
+      margin-bottom: 1.25rem; font-style: italic;
+    }
+    .student-quote strong { color: var(--white); font-style: normal; }
+    .student-name { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--white); }
+    .student-handle { font-size: 0.68rem; color: var(--muted); margin-top: 0.15rem; }
+
+    /* proof numbers */
+    .proof-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 2px; background: #0c1327;
+      border: 1px solid #0c1327; margin-top: 5rem;
+    }
+    .proof-cell {
+      background: var(--navy); padding: 2.5rem 2rem; text-align: center;
+    }
+    .proof-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--blue); line-height: 1; margin-bottom: 0.4rem;
+    }
+    .proof-label { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--off); }
+
+    /* ── PRICING ── */
+    .pricing-wrap { display: flex; justify-content: center; margin-top: 3.5rem; }
+    .price-card {
+      background: var(--navy2); border: 1px solid #1a2fff44;
+      width: 100%; max-width: 540px; padding: 3rem 2.5rem;
+      border-radius: 8px; position: relative;
+    }
+    .price-best-tag {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--blue); color: var(--white);
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.35rem 1.2rem; border-radius: 2px;
+    }
+    .price-label {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--off); margin-bottom: 0.5rem;
+    }
+    .price-big {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4.5rem, 12vw, 7.5rem); line-height: 1;
+      color: var(--white); margin-bottom: 0.25rem;
+    }
+    .price-big sup { font-size: 2.5rem; vertical-align: top; margin-top: 0.8rem; display: inline-block; }
+    .price-note { font-size: 0.72rem; color: var(--off); margin-bottom: 2rem; }
+    .price-features { list-style: none; margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .price-features li { font-size: 0.82rem; color: var(--off); display: flex; align-items: flex-start; gap: 0.75rem; }
+    .price-features li::before { content: '✓'; color: var(--blue); font-weight: 700; flex-shrink: 0; }
+    .price-features li strong { color: var(--white); }
+    .btn-buy {
+      width: 100%; background: var(--blue); color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 1.2rem; border: none; cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-buy:hover { background: var(--blue-mid); transform: translateY(-2px); }
+    .price-guarantee { margin-top: 1rem; font-size: 0.65rem; color: var(--muted); text-align: center; }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 720px; margin-top: 3rem; }
+    .faq-item { border-top: 1px solid #111b38; padding: 1.5rem 0; cursor: pointer; }
+    .faq-item:last-child { border-bottom: 1px solid #111b38; }
+    .faq-q {
+      font-size: 0.92rem; font-weight: 600; color: var(--white);
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      user-select: none;
+    }
+    .faq-q .faq-icon { color: var(--blue); font-size: 1.3rem; font-weight: 400; flex-shrink: 0; transition: transform 0.25s; }
+    .faq-a { font-size: 0.82rem; line-height: 1.8; color: var(--off); max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding-top 0.25s; }
+    .faq-item.open .faq-a { max-height: 200px; padding-top: 0.75rem; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      padding: 10rem 3rem; text-align: center;
+      position: relative; overflow: hidden;
+      background: var(--navy);
+    }
+    .final-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 100%, rgba(26,47,255,0.13) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .final-cta h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 9vw, 8rem); line-height: 0.88;
+      margin-bottom: 1.5rem; position: relative; z-index: 1;
+    }
+    .final-cta h2 em { font-style: normal; color: var(--blue); }
+    .final-cta p {
+      font-size: 0.9rem; color: var(--off); max-width: 460px;
+      margin: 0 auto 2.8rem; line-height: 1.75; position: relative; z-index: 1;
+    }
+    .final-cta .btn-primary { position: relative; z-index: 1; font-size: 0.88rem; padding: 1.15rem 3rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 3rem;
+      border-top: 1px solid #0c1327;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+      background: var(--bg);
+    }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.05em; }
+    .footer-logo span { color: var(--blue); }
+    .footer-copy { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.1em; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.62rem; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--off); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 760px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .hero { padding: 5rem 1.25rem 3rem; }
+      .section { padding: 4.5rem 1.25rem; }
+      .stats-bar { grid-template-columns: repeat(2,1fr); }
+      .stat-cell { border-bottom: 1px solid #111b38; }
+      .pain-gain { grid-template-columns: 1fr; gap: 2.5rem; }
+      footer { flex-direction: column; align-items: flex-start; padding: 1.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">D<span>work</span>.com</div>
+  <ul class="nav-links">
+    <li><a href="#curriculum">Course</a></li>
+    <li><a href="#students">Results</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <a href="#pricing" class="nav-cta">Get Access</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">YouTube Shorts Mastery · 2025</div>
+  <h1>Stop Posting.<br>Start <em>Going</em><br><span class="u">Viral.</span></h1>
+  <p class="hero-sub">
+    From <strong>0 to 100K views</strong> — no gear, no experience, no luck. Just a proven system built for the 2025 algorithm.
+  </p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-primary">Get The Course →</a>
+    <a href="#students" class="btn-ghost">See real results</a>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <div class="stat-num">847<span>+</span></div>
+    <div class="stat-label">Students enrolled</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">12M<span>+</span></div>
+    <div class="stat-label">Views generated</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">4.9<span>★</span></div>
+    <div class="stat-label">Average rating</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-num">30<span>d</span></div>
+    <div class="stat-label">Avg. days to first viral</div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Dwork.com</span>
+    <span class="ticker-item">YouTube Shorts Mastery</span>
+    <span class="ticker-item">Real Students. Real Views.</span>
+    <span class="ticker-item">The 2025 Algorithm Decoded</span>
+    <span class="ticker-item">Your First Viral In 30 Days</span>
+    <span class="ticker-item">Dwork.com</span>
+    <span class="ticker-item">YouTube Shorts Mastery</span>
+    <span class="ticker-item">Real Students. Real Views.</span>
+    <span class="ticker-item">The 2025 Algorithm Decoded</span>
+    <span class="ticker-item">Your First Viral In 30 Days</span>
+  </div>
+</div>
+
+<!-- PAIN / GAIN -->
+<section class="section">
+  <div class="pain-gain">
+    <div>
+      <p class="eyebrow">// sound familiar?</p>
+      <h2 class="section-title">You post.<br>Nobody<br>watches.</h2>
+      <ul class="check-list">
+        <li><span class="icon">✗</span><span><strong>Spent hours on a video</strong> — got 52 views, 30 from yourself</span></li>
+        <li><span class="icon">✗</span><span><strong>Copied a trending format</strong> — algorithm ignored you anyway</span></li>
+        <li><span class="icon">✗</span><span><strong>Watched 20 YouTube tutorials</strong> — all from 2021, nothing works now</span></li>
+        <li><span class="icon">✗</span><span><strong>3 months of posting</strong> — still under 500 subscribers</span></li>
+        <li><span class="icon">✗</span><span><strong>No idea what you're doing wrong</strong> — just guessing every upload</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="gain-box">
+        <div class="gain-box-title">After Dwork — Different Story</div>
+        <ul class="check-list">
+          <li><span class="icon" style="color:#2ecc71">✓</span><span>You understand <strong>exactly how the 2025 algorithm works</strong></span></li>
+          <li><span class="icon" style="color:#2ecc71">✓</span><span>You know the <strong>hook formula</strong> that keeps 70%+ watching</span></li>
+          <li><span class="icon" style="color:#2ecc71">✓</span><span>You shoot and edit <strong>a Short in under 30 minutes</strong> on your phone</span></li>
+          <li><span class="icon" style="color:#2ecc71">✓</span><span>You post with a <strong>system</strong>, not on a whim</span></li>
+          <li><span class="icon" style="color:#2ecc71">✓</span><span>First viral Short — <strong>in 30 days or your money back</strong></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="section" id="curriculum">
+  <p class="eyebrow">// what's inside</p>
+  <h2 class="section-title">The Full Course</h2>
+  <p class="section-sub">8 focused modules. 30+ lessons. Everything you need — nothing you don't.</p>
+  <div class="curriculum-grid">
+    <div class="mod">
+      <div class="mod-num">01</div>
+      <div class="mod-title">The Right Mindset</div>
+      <div class="mod-desc">Why 90% quit after 3 videos — and how you avoid that trap. The frame that separates grinders from quitters.</div>
+      <span class="mod-badge">3 lessons</span>
+    </div>
+    <div class="mod">
+      <div class="mod-num">02</div>
+      <div class="mod-title">The 2025 Algorithm</div>
+      <div class="mod-desc">How YouTube decides who sees your video. CTR, retention, reshare — what actually moves the needle right now.</div>
+      <span class="mod-badge fire">🔥 Core module</span>
+    </div>
+    <div class="mod">
+      <div class="mod-num">03</div>
+      <div class="mod-title">The Hook Formula</div>
+      <div class="mod-desc">Breakdown of 20+ viral Shorts and why they worked. Exact templates for your first 3 seconds.</div>
+      <span class="mod-badge fire">🔥 Core module</span>
+    </div>
+    <div class="mod">
+      <div class="mod-num">04</div>
+      <div class="mod-title">Infinite Ideas</div>
+      <div class="mod-desc">A system to generate 3 months of content in one afternoon. Trends, niches, and evergreen angles.</div>
+      <span class="mod-badge">4 lessons</span>
+    </div>
+    <div class="mod">
+      <div class="mod-num">05</div>
+      <div class="mod-title">Shoot With Your Phone</div>
+      <div class="mod-desc">Light, sound, framing — no $1,000 camera needed. Just your smartphone and free apps.</div>
+      <span class="mod-badge">5 lessons</span>
+    </div>
+    <div class="mod">
+      <div class="mod-num">06</div>
+      <div class="mod-title">Edit In 30 Minutes</div>
+      <div class="mod-desc">CapCut from zero to pro. Subtitles, transitions, music — full template for fast editing.</div>
+      <span class="mod-badge">6 lessons</span>
+    </div>
+    <div class="mod">
+      <div class="mod-num">07</div>
+      <div class="mod-title">Upload & SEO</div>
+      <div class="mod-desc">Title, tags, thumbnail, timing. Small details that add 40%+ reach to every upload.</div>
+      <span class="mod-badge">3 lessons</span>
+    </div>
+    <div class="mod">
+      <div class="mod-num">08</div>
+      <div class="mod-title">Monetization</div>
+      <div class="mod-desc">When and how to start earning: affiliate, sponsorships, your own products. Real numbers from real students.</div>
+      <span class="mod-badge fire">💰 Bonus</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOR WHO -->
+<section class="section for-who">
+  <p class="eyebrow">// who this is for</p>
+  <h2 class="section-title">This is for<br>you if...</h2>
+  <div class="who-grid">
+    <div class="who-card">
+      <div class="who-icon">🎯</div>
+      <div class="who-title">Total beginner</div>
+      <div class="who-desc">Never posted seriously. You want to start but don't know where to begin.</div>
+    </div>
+    <div class="who-card">
+      <div class="who-icon">📉</div>
+      <div class="who-title">Posting but stuck</div>
+      <div class="who-desc">You have a channel, videos go up, but views haven't moved in months.</div>
+    </div>
+    <div class="who-card">
+      <div class="who-icon">💼</div>
+      <div class="who-title">Growing a business</div>
+      <div class="who-desc">You want to attract customers through short-form without a big ad budget.</div>
+    </div>
+    <div class="who-card">
+      <div class="who-icon">💸</div>
+      <div class="who-title">Want income from content</div>
+      <div class="who-desc">You want to turn posting into a real income stream — not just a hobby.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENTS -->
+<section class="section" id="students">
+  <div class="students-intro">
+    <p class="eyebrow">// real students. real results.</p>
+    <h2 class="section-title">These people<br>did the work.</h2>
+    <p>No rented Lamborghinis. No recycled screenshots. Every result below is a real person who followed the system, put in the reps, and made it happen. We can call them on the spot.</p>
+  </div>
+  <div class="students-grid">
+    <div class="student-card">
+      <div class="student-stars">★★★★★</div>
+      <p class="student-quote">First video hit <strong>340K views on week 3</strong>. I genuinely didn't think this was possible in the car repair niche. The hook formula changed everything.</p>
+      <div class="student-name">Artem K.</div>
+      <div class="student-handle">@artem_auto · 28K subscribers</div>
+    </div>
+    <div class="student-card">
+      <div class="student-stars">★★★★★</div>
+      <p class="student-quote">Zero to <strong>15K subscribers in 2 months</strong>. First sponsors are already reaching out. This course paid for itself 40x over.</p>
+      <div class="student-name">Nastya L.</div>
+      <div class="student-handle">@nastya_life · 15K subscribers</div>
+    </div>
+    <div class="student-card">
+      <div class="student-stars">★★★★★</div>
+      <p class="student-quote">I'm a natural skeptic. But <strong>the system just works</strong>. Used to spend 4 hours on a video for 200 views. Now it's 40 minutes and 50–200K consistently.</p>
+      <div class="student-name">Denis M.</div>
+      <div class="student-handle">@denis_tech · 41K subscribers</div>
+    </div>
+    <div class="student-card">
+      <div class="student-stars">★★★★★</div>
+      <p class="student-quote">Was working a 9–5, posting on weekends with zero traction. <strong>Month 2 I quit</strong>. The algorithm module alone is worth 10x the price.</p>
+      <div class="student-name">Marcus W.</div>
+      <div class="student-handle">@marcusw · 33K subscribers</div>
+    </div>
+    <div class="student-card">
+      <div class="student-stars">★★★★★</div>
+      <p class="student-quote">Tried other courses before. This is the first one that's <strong>actually current</strong>. Everything else was outdated garbage. Dwork is different.</p>
+      <div class="student-name">Lena V.</div>
+      <div class="student-handle">@lenavlogs · 19K subscribers</div>
+    </div>
+    <div class="student-card">
+      <div class="student-stars">★★★★★</div>
+      <p class="student-quote">Day 7 I got my first Short at <strong>120K views</strong>. I literally screenshotted it and stared at it for 10 minutes. This stuff is real.</p>
+      <div class="student-name">Jake T.</div>
+      <div class="student-handle">@jaketalks · 22K subscribers</div>
+    </div>
+  </div>
+
+  <div class="proof-row">
+    <div class="proof-cell">
+      <div class="proof-big">84%</div>
+      <div class="proof-label">Made views in first 14 days</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-big">12M+</div>
+      <div class="proof-label">Total views generated</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-big">72%</div>
+      <div class="proof-label">Quit their day job in 90 days</div>
+    </div>
+    <div class="proof-cell">
+      <div class="proof-big">847+</div>
+      <div class="proof-label">Students enrolled</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing" style="background: var(--navy);">
+  <p class="eyebrow">// one price. no subscriptions.</p>
+  <h2 class="section-title">Simple.<br>Straightforward.</h2>
+  <div class="pricing-wrap">
+    <div class="price-card">
+      <div class="price-best-tag">Best Value</div>
+      <div class="price-label">YouTube Shorts Mastery — Full Course</div>
+      <div class="price-big"><sup>$</sup>97</div>
+      <div class="price-note">one-time payment · lifetime access</div>
+      <ul class="price-features">
+        <li><strong>8 modules</strong> — 30+ video lessons on demand</li>
+        <li><strong>Templates & checklists</strong> for every step of the process</li>
+        <li><strong>Private community</strong> with direct feedback</li>
+        <li><strong>Live weekly breakdowns</strong> — real Shorts reviewed live</li>
+        <li><strong>Free lifetime updates</strong> as the algorithm changes</li>
+        <li><strong>30-day money-back guarantee</strong> — no questions asked</li>
+      </ul>
+      <button class="btn-buy" onclick="alert('Add your payment link here!')">Get Instant Access — $97 →</button>
+      <p class="price-guarantee">🔒 Secure checkout · 30-day full refund guarantee</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <p class="eyebrow">// questions</p>
+  <h2 class="section-title">FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q">Do I need an expensive camera or equipment? <span class="faq-icon">+</span></div>
+      <div class="faq-a">No. The entire course is built around shooting with your smartphone. 90% of viral Shorts are filmed on a phone — it's a feature, not a limitation.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How long do I have access? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Forever. One payment, lifetime access. All future course updates are included at no extra cost.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">What if it doesn't work for me? <span class="faq-icon">+</span></div>
+      <div class="faq-a">30-day money-back guarantee, no questions asked. Email us once and you get a full refund.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How fast will I see results? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Most students see their first significant spike within 3–4 weeks when posting 5+ Shorts per week. Consistency is the variable — the system is proven.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Does this work for any niche? <span class="faq-icon">+</span></div>
+      <div class="faq-a">Yes. The algorithm principles, hook formulas, and retention tactics work across every niche — cooking, finance, fitness, tech, and more.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is this up to date for 2025? <span class="faq-icon">+</span></div>
+      <div class="faq-a">100%. This course was built specifically around how the Shorts algorithm operates right now, not two years ago. We update it regularly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Stop watching.<br>Start <em>growing.</em></h2>
+  <p>Every day without a system is another day the algorithm works for someone else — not you.</p>
+  <a href="#pricing" class="btn-primary">Get The Course — $97</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">D<span>work</span>.com</div>
+  <div class="footer-copy">© 2025 Dwork.com · All rights reserved</div>
+  <div class="footer-links">
+    <a href="#">Terms</a>
+    <a href="#">Privacy</a>
+    <a href="#">Disclaimer</a>
+    <a href="#">Support</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
